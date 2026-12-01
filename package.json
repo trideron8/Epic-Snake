@@ -1,0 +1,49 @@
+{
+  "name": "epic-snake",
+  "version": "1.0.0",
+  "description": "Epic Snake — змейка с событиями, боссом и фруктами-бонусами",
+  "author": "Epic Snake",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.epicsnake.game",
+    "productName": "EpicSnake",
+    "copyright": "Epic Snake",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "package.json",
+      "src/**/*",
+      "build/icon.png"
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Epic Snake",
+      "artifactName": "EpicSnake-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "EpicSnake-Portable-${version}.${ext}"
+    }
+  }
+}

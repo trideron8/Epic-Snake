@@ -1,0 +1,12 @@
+{
+  "appId": "com.epicsnake.game",
+  "appName": "Epic Snake",
+  "webDir": "www",
+  "backgroundColor": "#0b1020",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "adjustMarginsForEdgeToEdge": "force"
+  }
+}
